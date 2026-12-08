@@ -6,7 +6,7 @@ APP_ID = "1638978439"
 STORE = f"https://apps.apple.com/app/id{APP_ID}"
 MAIL = "support@tecknologiks.com"
 DOMAIN = "https://reverse.tecknologiks.com/"
-UPDATED = {"en": "November 20, 2026", "fr": "20 novembre 2026"}
+UPDATED = {"en": "December 8, 2026", "fr": "8 décembre 2026"}
 
 PAGES = {
     "en": {"home": "index.html", "privacy": "privacy.html", "support": "support.html", "legal": "legal.html"},
@@ -39,9 +39,9 @@ def render(lang, page, title, description, body):
                      for p in ("home", "support", "privacy", "legal"))
     alt_en = DOMAIN + (PAGES["en"][page] if page != "home" else "")
     alt_fr = DOMAIN + "fr/" + (PAGES["fr"][page] if page != "home" else "")
-    trademarks = ("App Store, iPhone, iPad and Live Photos are trademarks of Apple Inc. Google AdMob is a trademark of Google LLC."
+    trademarks = ("App Store, iPhone, iPad and Live Photos are trademarks of Apple Inc. Google AdMob, Google Play and Android are trademarks of Google LLC."
                   if lang == "en" else
-                  "App Store, iPhone, iPad et Live Photos sont des marques d’Apple Inc. Google AdMob est une marque de Google LLC.")
+                  "App Store, iPhone, iPad et Live Photos sont des marques d’Apple Inc. Google AdMob, Google Play et Android sont des marques de Google LLC.")
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -252,48 +252,61 @@ PRIVACY = {
       <h2>6. Premium purchase</h2>
       <p>Premium is a one-time purchase handled by Apple (App Store, StoreKit). The payment is processed by Apple under <a href="https://www.apple.com/legal/privacy/">its own privacy policy</a>: the app and TecKnologikS receive no payment data. The app only checks with the App Store whether Premium is active on your Apple Account, at launch and when you buy or restore.</p>
 
-      <h2>7. Service providers</h2>
+      <h2>7. On Android</h2>
+      <p>Reverse Clips also exists on Android (Google Play). Everything above applies, with these differences:</p>
+      <ul>
+        <li><strong>Choosing a video:</strong> you pick a video or a motion photo in the Android photo picker. The app receives only the item you pick (for a motion photo, its video) and does not ask for permission to read your gallery.</li>
+        <li><strong>Saving:</strong> when you tap “Save”, the video is added to your gallery, in the “Movies/Reverse Clips” folder. Android lets an app add its own videos without any permission, so none is asked.</li>
+        <li><strong>Sharing:</strong> when you tap “Share”, the video goes through the Android share sheet to the app or the person you choose, under their own privacy policy.</li>
+        <li><strong>Share sheet and Shortcuts:</strong> the features of section 3 exist only on iOS.</li>
+        <li><strong>Data on your device:</strong> your setting and the Premium status are stored only in the app’s own storage. Uninstalling the app erases them.</li>
+        <li><strong>Advertising:</strong> the app uses the Google Mobile Ads SDK and the Google Play Billing Library. The consent form is shown at launch where Google’s consent platform requires it, except to Premium users, who are never asked and never see ads. There is no App Tracking Transparency on Android: you can reset or delete your advertising ID in the Android settings (Privacy → Ads, or Google → Ads, depending on the device).</li>
+        <li><strong>Premium purchase:</strong> Premium is a one-time purchase handled by Google Play. The payment is processed by Google under <a href="https://policies.google.com/privacy">its own privacy policy</a>: the app and TecKnologikS receive no payment data. The app only checks with Google Play whether Premium is active on your Google account, at launch and when you buy or restore.</li>
+      </ul>
+
+      <h2>8. Service providers</h2>
       {table(('Provider', 'Role'), [
           ("Google LLC / Google Ireland Ltd", "Ads (AdMob) and the consent form (User Messaging Platform)"),
           ("Apple Inc.", "App Store, purchase of Premium, App Tracking Transparency"),
+          ("Google LLC / Google Ireland Ltd (Google Play)", "Purchase of Premium on Android"),
           ("GitHub, Inc. (United States)", "Hosting of this website (technical connection data such as your IP address)"),
       ])}
       <p>Some providers are located outside the European Union. These transfers are covered by the safeguards provided by the GDPR (in particular the EU–US Data Privacy Framework or standard contractual clauses).</p>
 
-      <h2>8. Legal bases</h2>
+      <h2>9. Legal bases</h2>
       <ul>
         <li>Your consent: personalised ads, the advertising identifier, and storing or reading information on your device for advertising.</li>
         <li>Our legitimate interest: showing non-personalised ads that keep the app free, and measuring and protecting them against fraud.</li>
-        <li>The performance of the contract: handling your Premium purchase through Apple.</li>
+        <li>The performance of the contract: handling your Premium purchase through Apple or Google Play.</li>
       </ul>
 
-      <h2>9. How long</h2>
+      <h2>10. How long</h2>
       <ul>
         <li>Your videos: the app keeps no copy once you leave the result; what you save stays in your Photos library.</li>
         <li>Settings and Premium status: on your device, until you delete the app.</li>
         <li>Advertising data: kept by Google under its own retention rules.</li>
-        <li>Purchase data: kept by Apple under its own rules.</li>
+        <li>Purchase data: kept by Apple or Google under their own rules.</li>
       </ul>
 
-      <h2 id="changing">10. Changing your choices and deleting your data</h2>
+      <h2 id="changing">11. Changing your choices and deleting your data</h2>
       <ul>
         <li><strong>Consent for ads:</strong> on the home screen, tap the Settings button (gear, top right), then “Manage ad consent” in the Privacy section to open the consent form again and change or withdraw your choice at any time. This section appears only where Google’s consent platform requires it.</li>
         <li><strong>Advertising identifier:</strong> iOS Settings → Privacy &amp; Security → Tracking, then turn off Reverse Clips.</li>
         <li><strong>Photos:</strong> iOS Settings → Privacy &amp; Security → Photos → Reverse Clips.</li>
-        <li><strong>Settings and Premium status:</strong> deleting the app erases everything it stored on your device. Your purchase stays attached to your Apple Account and can be restored.</li>
+        <li><strong>Settings and Premium status:</strong> deleting the app erases everything it stored on your device. Your purchase stays attached to your Apple Account (or your Google account on Android) and can be restored.</li>
       </ul>
       <p>TecKnologikS has no account and no user database, so there is nothing else to delete on our side.</p>
 
-      <h2>11. Your rights</h2>
+      <h2>12. Your rights</h2>
       <p>You have the right to access, rectify, erase, object to, restrict and port your data, and to withdraw your consent. To exercise them, write to <a href="mailto:{MAIL}">{MAIL}</a>. For data held by Google or Apple, you can also contact them directly. You can lodge a complaint with your data protection authority (in France, the CNIL: <a href="https://www.cnil.fr">www.cnil.fr</a>).</p>
 
-      <h2>12. Children</h2>
+      <h2>13. Children</h2>
       <p>TecKnologikS does not knowingly collect personal data from children. Parents can turn off tracking in iOS Settings and refuse personalised ads in the consent form.</p>
 
-      <h2>13. This website</h2>
+      <h2>14. This website</h2>
       <p>This website sets no cookies and loads no third-party resources.</p>
 
-      <h2>14. Changes</h2>
+      <h2>15. Changes</h2>
       <p>If this policy changes, the date at the top of the page will be updated.</p>
     </main>""",
     "fr": f"""    <main class="doc">
@@ -334,48 +347,61 @@ PRIVACY = {
       <h2>6. Achat Premium</h2>
       <p>Premium est un achat unique géré par Apple (App Store, StoreKit). Le paiement est traité par Apple selon <a href="https://www.apple.com/fr/legal/privacy/">sa propre politique de confidentialité</a> : l’app et TecKnologikS ne reçoivent aucune donnée de paiement. L’app vérifie seulement auprès de l’App Store si Premium est actif sur ton compte Apple, au lancement et quand tu achètes ou restaures.</p>
 
-      <h2>7. Prestataires</h2>
+      <h2>7. Sur Android</h2>
+      <p>Reverse Clips existe aussi sur Android (Google Play). Tout ce qui précède s’applique, avec ces différences :</p>
+      <ul>
+        <li><strong>Choix de la vidéo :</strong> tu choisis une vidéo ou une photo animée dans le sélecteur de photos d’Android. L’app ne reçoit que l’élément choisi (pour une photo animée, sa vidéo) et ne demande pas l’autorisation de lire ta galerie.</li>
+        <li><strong>Enregistrement :</strong> quand tu touches « Enregistrer », la vidéo est ajoutée à ta galerie, dans le dossier « Movies/Reverse Clips ». Android permet à une app d’ajouter ses propres vidéos sans autorisation : aucune n’est demandée.</li>
+        <li><strong>Partage :</strong> quand tu touches « Partager », la vidéo passe par la feuille de partage d’Android vers l’app ou la personne que tu choisis, selon leur propre politique de confidentialité.</li>
+        <li><strong>Feuille de partage et Raccourcis :</strong> les fonctions de la section 3 n’existent que sur iOS.</li>
+        <li><strong>Données sur ton appareil :</strong> ton réglage et le statut Premium sont stockés uniquement dans l’espace propre à l’app. Désinstaller l’app les efface.</li>
+        <li><strong>Publicité :</strong> l’app utilise le SDK Google Mobile Ads et la bibliothèque Google Play Billing. Le formulaire de consentement s’affiche au lancement là où la plateforme de consentement de Google l’exige, sauf pour les utilisateurs Premium, à qui il n’est jamais demandé et qui ne voient aucune pub. Il n’y a pas d’App Tracking Transparency sur Android : tu peux réinitialiser ou supprimer ton identifiant publicitaire dans les paramètres d’Android (Confidentialité → Annonces, ou Google → Annonces, selon l’appareil).</li>
+        <li><strong>Achat Premium :</strong> Premium est un achat unique géré par Google Play. Le paiement est traité par Google selon <a href="https://policies.google.com/privacy?hl=fr">ses propres règles de confidentialité</a> : l’app et TecKnologikS ne reçoivent aucune donnée de paiement. L’app vérifie seulement auprès de Google Play si Premium est actif sur ton compte Google, au lancement et quand tu achètes ou restaures.</li>
+      </ul>
+
+      <h2>8. Prestataires</h2>
       {table(('Prestataire', 'Rôle'), [
           ("Google LLC / Google Ireland Ltd", "Publicité (AdMob) et formulaire de consentement (User Messaging Platform)"),
           ("Apple Inc.", "App Store, achat de Premium, App Tracking Transparency"),
+          ("Google LLC / Google Ireland Ltd (Google Play)", "Achat de Premium sur Android"),
           ("GitHub, Inc. (États-Unis)", "Hébergement de ce site (données techniques de connexion, comme l’adresse IP)"),
       ])}
       <p>Certains prestataires sont situés hors de l’Union européenne. Ces transferts sont encadrés par les garanties prévues par le RGPD (notamment le Data Privacy Framework UE–États-Unis ou des clauses contractuelles types).</p>
 
-      <h2>8. Bases légales</h2>
+      <h2>9. Bases légales</h2>
       <ul>
         <li>Ton consentement : publicité personnalisée, identifiant publicitaire, et stockage ou lecture d’informations sur ton appareil à des fins publicitaires.</li>
         <li>Notre intérêt légitime : afficher des pubs non personnalisées qui gardent l’app gratuite, les mesurer et les protéger contre la fraude.</li>
-        <li>L’exécution du contrat : traiter ton achat Premium via Apple.</li>
+        <li>L’exécution du contrat : traiter ton achat Premium via Apple ou Google Play.</li>
       </ul>
 
-      <h2>9. Durées de conservation</h2>
+      <h2>10. Durées de conservation</h2>
       <ul>
         <li>Tes vidéos : l’app n’en garde aucune copie une fois le résultat quitté ; ce que tu enregistres reste dans ta photothèque.</li>
         <li>Réglage et statut Premium : sur ton appareil, jusqu’à la suppression de l’app.</li>
         <li>Données publicitaires : conservées par Google selon ses propres règles.</li>
-        <li>Données d’achat : conservées par Apple selon ses propres règles.</li>
+        <li>Données d’achat : conservées par Apple ou Google selon leurs propres règles.</li>
       </ul>
 
-      <h2 id="changer">10. Changer tes choix et supprimer tes données</h2>
+      <h2 id="changer">11. Changer tes choix et supprimer tes données</h2>
       <ul>
         <li><strong>Consentement pour la publicité :</strong> sur l’accueil, touche le bouton Réglages (l’engrenage, en haut à droite), puis « Gérer le consentement publicitaire » dans la section Confidentialité pour rouvrir le formulaire et modifier ou retirer ton choix à tout moment. Cette section n’apparaît que là où la plateforme de consentement de Google l’exige.</li>
         <li><strong>Identifiant publicitaire :</strong> Réglages iOS → Confidentialité et sécurité → Suivi, puis désactive Reverse Clips.</li>
         <li><strong>Photos :</strong> Réglages iOS → Confidentialité et sécurité → Photos → Reverse Clips.</li>
-        <li><strong>Réglage et statut Premium :</strong> supprimer l’app efface tout ce qu’elle a stocké sur ton appareil. Ton achat reste lié à ton compte Apple et peut être restauré.</li>
+        <li><strong>Réglage et statut Premium :</strong> supprimer l’app efface tout ce qu’elle a stocké sur ton appareil. Ton achat reste lié à ton compte Apple (ou à ton compte Google sur Android) et peut être restauré.</li>
       </ul>
       <p>TecKnologikS n’a ni compte ni base d’utilisateurs : il n’y a rien d’autre à supprimer de notre côté.</p>
 
-      <h2>11. Tes droits</h2>
+      <h2>12. Tes droits</h2>
       <p>Tu disposes d’un droit d’accès, de rectification, d’effacement, d’opposition, de limitation et de portabilité, ainsi que du droit de retirer ton consentement. Pour les exercer, écris à <a href="mailto:{MAIL}">{MAIL}</a>. Pour les données détenues par Google ou Apple, tu peux aussi les contacter directement. Tu peux introduire une réclamation auprès de la CNIL : <a href="https://www.cnil.fr">www.cnil.fr</a>.</p>
 
-      <h2>12. Enfants</h2>
+      <h2>13. Enfants</h2>
       <p>TecKnologikS ne collecte sciemment aucune donnée personnelle d’enfants. Les parents peuvent désactiver le suivi dans les Réglages iOS et refuser la publicité personnalisée dans le formulaire de consentement.</p>
 
-      <h2>13. Ce site</h2>
+      <h2>14. Ce site</h2>
       <p>Ce site ne dépose aucun cookie et ne charge aucune ressource tierce.</p>
 
-      <h2>14. Modifications</h2>
+      <h2>15. Modifications</h2>
       <p>Si cette politique change, la date en haut de la page sera mise à jour.</p>
     </main>""",
 }
